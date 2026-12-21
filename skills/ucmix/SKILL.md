@@ -129,9 +129,8 @@ holds 20 scene slots; `ErrNoFreeSlot` means they are all taken (delete one in UC
 
 `store` and `recall` wait for the board to confirm the operation and **fail if it never
 does** — a store that reports success really is on disk. This matters because the
-underlying request is fire-and-forget: earlier versions printed success as soon as the bytes
-were sent, and a scene the board dropped looked saved. If `store` errors, treat the scene as
-NOT stored.
+underlying request is fire-and-forget: the bytes being sent says nothing about whether the
+board kept the scene. If `store` errors, treat the scene as NOT stored.
 
 Because they wait on the board, both take a few seconds. That is the board committing to
 flash, not a hang.
